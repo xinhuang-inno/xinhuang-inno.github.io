@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="鑫皇創新科技有限公司 - 開發電子電路系統、電子產品測試、韌體程式設計、修改與維護，協助企業與研發團隊將產品構想轉化為穩定可靠的實體樣品與量產方案。">
+    <title>鑫皇創新科技有限公司 | XINHUANG INNOVATION TECHNOLOGY CO., LTD.</title>
+
+    <!-- 網站圖示 -->
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta name="theme-color" content="#1D294D">
+
+    <!-- 分享到 LINE / Facebook 時顯示的預覽 -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="鑫皇創新科技有限公司">
+    <meta property="og:description" content="開發電子電路系統｜電子產品測試｜韌體程式設計｜修改與維護">
+    <meta property="og:image" content="assets/og-image.png">
+    
+    <!-- 載入 Google Fonts: Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            navy: '#1D294D',      /* 名片主品牌色：深海軍藍 */
+                            indigo: '#2A3B6E',    /* 輔助深色：深靛藍 */
+                            bg: '#F4F5F7',        /* 淺色區塊背景：極淺冷灰白 */
+                            border: '#D8DCE6',    /* 框線與點綴色：淡銀灰 */
+                            text: '#22262E',      /* 主要文字色：深炭灰 */
+                            muted: '#525B70'      /* 次要文字色 */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', '"Noto Sans TC"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 自訂極淺冷灰白區塊的 SVG 印刷電路板 (PCB) 走線與焊點紋理背景，呼應名片背面設計 */
+        .bg-pcb-light {
+            background-color: #F4F5F7;
+            background-image: url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D8DCE6' stroke-width='1.2' stroke-opacity='0.65'%3E%3Cpath d='M0 24 H32 L48 40 H96 L112 24 H160'/%3E%3Cpath d='M0 120 H44 L64 100 H116 L132 116 H160'/%3E%3Cpath d='M24 0 V48 L40 64 V112 L24 128 V160'/%3E%3Cpath d='M136 0 V36 L120 52 V96 L136 112 V160'/%3E%3Cpath d='M64 0 V20 L76 32 H104'/%3E%3Cpath d='M84 160 V136 L96 124 H124'/%3E%3Ccircle cx='96' cy='40' r='3' fill='%23F4F5F7'/%3E%3Ccircle cx='64' cy='100' r='3' fill='%23F4F5F7'/%3E%3Ccircle cx='40' cy='64' r='3' fill='%23F4F5F7'/%3E%3Ccircle cx='120' cy='52' r='3' fill='%23F4F5F7'/%3E%3Ccircle cx='104' cy='32' r='2.5' fill='%23D8DCE6'/%3E%3Ccircle cx='84' cy='136' r='2.5' fill='%23D8DCE6'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hero 區塊深海軍藍上的微細科技電路紋理 */
+        .bg-pcb-dark {
+            background-color: #1D294D;
+            background-image: url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23FFFFFF' stroke-width='1' stroke-opacity='0.06'%3E%3Cpath d='M0 30 H45 L65 50 H115 L135 30 H180'/%3E%3Cpath d='M0 140 H50 L75 115 H125 L145 135 H180'/%3E%3Cpath d='M35 0 V55 L55 75 V125 L35 145 V180'/%3E%3Cpath d='M145 0 V45 L125 65 V110 L145 130 V180'/%3E%3Ccircle cx='65' cy='50' r='3.5'/%3E%3Ccircle cx='125' cy='115' r='3.5'/%3E%3Ccircle cx='55' cy='75' r='3'/%3E%3Ccircle cx='125' cy='65' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-white text-brand-text antialiased selection:bg-brand-navy selection:text-white">
+
+    <!-- 1. 頂部固定導覽列 (Navbar) -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-brand-border transition-shadow duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 左側：幾何 X/H 向量標誌 + 公司中英文標準字組合 -->
+                <a href="#top" class="flex items-center space-x-3.5 group focus:outline-none">
+                    <!-- 淺色背景專用：深海軍藍實心幾何 X/H Logo -->
+                    <img src="assets/logo.png" alt="鑫皇創新科技標誌" width="44" height="44" class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    <div class="flex flex-col">
+                        <span class="text-lg sm:text-xl font-bold tracking-[0.08em] text-brand-navy leading-tight">鑫皇創新科技有限公司</span>
+                        <span class="font-en text-[10px] sm:text-[11px] font-semibold tracking-[0.12em] text-brand-muted uppercase mt-0.5 leading-none">
+                            XINHUANG INNOVATION TECHNOLOGY CO., LTD.
+                        </span>
+                    </div>
+                </a>
+
+                <!-- 電腦版右側導覽連結 -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="主要導覽">
+                    <a href="#about" class="text-sm font-medium text-brand-text hover:text-brand-navy transition-colors py-2">關於我們</a>
+                    <a href="#services" class="text-sm font-medium text-brand-text hover:text-brand-navy transition-colors py-2">核心服務</a>
+                    <a href="#portfolio" class="text-sm font-medium text-brand-text hover:text-brand-navy transition-colors py-2">作品集</a>
+                    <a href="#workflow" class="text-sm font-medium text-brand-text hover:text-brand-navy transition-colors py-2">合作流程</a>
+                    <a href="#contact" class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium text-white bg-brand-navy hover:bg-brand-indigo rounded-lg shadow-sm transition-all duration-200">
+                        聯絡我們
+                    </a>
+                </nav>
+
+                <!-- 手機版漢堡選單按鈕 -->
+                <div class="flex md:hidden">
+                    <button type="button" id="mobile-menu-btn" class="inline-flex items-center justify-center p-2.5 rounded-lg text-brand-navy hover:bg-brand-bg focus:outline-none focus:ring-2 focus:ring-inset focus:ring-brand-navy" aria-controls="mobile-menu" aria-expanded="false">
+                        <span class="sr-only">開啟主選單</span>
+                        <!-- 漢堡圖示 -->
+                        <svg id="icon-menu-open" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <!-- 關閉圖示 -->
+                        <svg id="icon-menu-close" class="hidden h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 手機版下拉選單面板 -->
+        <div class="hidden md:hidden bg-white border-b border-brand-border shadow-lg" id="mobile-menu">
+            <div class="px-4 pt-2 pb-5 space-y-1">
+                <a href="#about" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-navy">關於我們</a>
+                <a href="#services" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-navy">核心服務</a>
+                <a href="#portfolio" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-navy">作品集</a>
+                <a href="#workflow" class="mobile-nav-link block px-3 py-3 rounded-lg text-base font-medium text-brand-text hover:bg-brand-bg hover:text-brand-navy">合作流程</a>
+                <div class="pt-2">
+                    <a href="#contact" class="mobile-nav-link block w-full text-center px-4 py-3 rounded-lg text-base font-medium text-white bg-brand-navy hover:bg-brand-indigo">聯絡我們</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. 主視覺橫幅 (Hero Section) -->
+        <section class="relative bg-pcb-dark text-white pt-28 pb-14 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+            <!-- 漸層光暈點綴 -->
+            <div class="absolute inset-0 bg-gradient-to-br from-brand-navy/95 via-brand-navy/85 to-brand-indigo/90 pointer-events-none"></div>
+            
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-4xl mx-auto text-center">
+                    <!-- 主標題與英文副標 -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wider text-white mb-4">
+                        鑫皇創新科技有限公司
+                    </h1>
+                    <p class="font-en text-xs sm:text-sm lg:text-base font-medium tracking-[0.18em] text-slate-300 uppercase mb-8">
+                        XINHUANG INNOVATION TECHNOLOGY CO., LTD.
+                    </p>
+
+                    <!-- 核心定位標語列 -->
+                    <div class="inline-block bg-white/10 border border-white/20 rounded-xl px-4 py-3 sm:px-6 sm:py-3.5 mb-8 backdrop-blur-sm">
+                        <p class="text-sm sm:text-base lg:text-lg font-medium tracking-wide text-white leading-relaxed">
+                            開發電子電路系統 <span class="text-slate-400 mx-1.5">|</span> 電子產品測試 <span class="text-slate-400 mx-1.5">|</span> 韌體程式設計 <span class="text-slate-400 mx-1.5">|</span> 修改與維護
+                        </p>
+                    </div>
+
+                    <!-- 簡短說明 -->
+                    <p class="text-base sm:text-lg text-slate-200 max-w-2xl mx-auto leading-relaxed mb-10">
+                        協助企業與研發團隊將產品構想轉化為穩定可靠的實體樣品與量產方案
+                    </p>
+
+                    <!-- 兩個行動按鈕 -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-brand-navy bg-white hover:bg-slate-100 rounded-xl shadow-lg transition-all duration-200">
+                            <span>立即洽詢專案</span>
+                            <svg class="w-5 h-5 ml-2" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                            </svg>
+                        </a>
+                        <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-transparent hover:bg-white/10 border border-white/40 rounded-xl transition-all duration-200">
+                            <span>瀏覽服務項目</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 關於我們 (About Section) -->
+        <section id="about" class="py-20 sm:py-28 bg-white scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- 左側文字介紹 -->
+                    <div class="lg:col-span-7">
+                        <div class="inline-flex items-center space-x-2 text-brand-navy font-en font-semibold text-xs tracking-widest uppercase mb-3">
+                            <span class="w-8 h-0.5 bg-brand-navy"></span>
+                            <span>ABOUT US</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy tracking-tight mb-6">
+                            關於鑫皇創新
+                        </h2>
+                        <div class="space-y-5 text-base sm:text-lg text-brand-text leading-relaxed">
+                            <p>
+                                我們是<strong class="font-semibold text-brand-navy">鑫皇創新科技有限公司</strong>，專注於電子硬體研發與嵌入式系統整合服務。從前期的電路架構評估、PCB 佈局設計，到微控制器韌體開發與功能測試驗證，我們提供務實且高效率的一站式技術支援。
+                            </p>
+                            <p class="text-brand-muted">
+                                我們重視與客戶之間的直接溝通與開發彈性，能依據專案不同階段的需求，提供從零到一的完整開發，或針對既有產品進行電路改良、韌體除錯與長期維護，成為企業與研發團隊最可靠的工程技術後盾。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 右側三個核心價值卡片 -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <!-- 特色卡片 1 -->
+                        <div class="flex items-start p-6 bg-brand-bg/70 border border-brand-border rounded-2xl transition-all duration-200 hover:border-brand-navy/40 hover:shadow-sm">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center mr-4">
+                                <!-- 晶片/硬體整合 SVG 圖示 -->
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-brand-navy mb-1">一站式軟硬體整合</h3>
+                                <p class="text-sm text-brand-muted leading-relaxed">貫通電路設計、PCB 佈局至韌體開發，減少跨團隊協調落差，加速產品實體化進程。</p>
+                            </div>
+                        </div>
+
+                        <!-- 特色卡片 2 -->
+                        <div class="flex items-start p-6 bg-brand-bg/70 border border-brand-border rounded-2xl transition-all duration-200 hover:border-brand-navy/40 hover:shadow-sm">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center mr-4">
+                                <!-- 直接工程溝通 SVG 圖示 -->
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-brand-navy mb-1">直接高效的工程溝通</h3>
+                                <p class="text-sm text-brand-muted leading-relaxed">由研發端直接對接技術規格與開發細節，快速回應設計變更，保持高度專案彈性。</p>
+                            </div>
+                        </div>
+
+                        <!-- 特色卡片 3 -->
+                        <div class="flex items-start p-6 bg-brand-bg/70 border border-brand-border rounded-2xl transition-all duration-200 hover:border-brand-navy/40 hover:shadow-sm">
+                            <div class="flex-shrink-0 w-12 h-12 rounded-xl bg-brand-navy text-white flex items-center justify-center mr-4">
+                                <!-- 嚴謹驗證測試 SVG 圖示 -->
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-brand-navy mb-1">嚴謹的電性測試與驗證</h3>
+                                <p class="text-sm text-brand-muted leading-relaxed">落實硬體電氣特性量測與功能壓力測試，確保交付的樣品與設計資料具備量產穩定度。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 核心服務項目 (Services Section，極淺冷灰白 + PCB 走線紋理背景) -->
+        <section id="services" class="py-20 sm:py-28 bg-pcb-light border-y border-brand-border scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- 區塊標題 -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <div class="inline-flex items-center justify-center space-x-2 text-brand-navy font-en font-semibold text-xs tracking-widest uppercase mb-3">
+                        <span class="w-6 h-0.5 bg-brand-navy"></span>
+                        <span>CORE SERVICES</span>
+                        <span class="w-6 h-0.5 bg-brand-navy"></span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy tracking-tight mb-4">
+                        核心服務項目
+                    </h2>
+                    <p class="text-base sm:text-lg text-brand-muted">
+                        提供涵蓋電子硬體設計、韌體控制、測試驗證至產品維護的全方位技術服務
+                    </p>
+                </div>
+
+                <!-- 四張響應式服務卡片 (手機單欄，平板雙欄，桌面雙欄或四欄) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                    <!-- 服務 1：開發電子電路系統 -->
+                    <div class="bg-white border border-brand-border rounded-2xl p-7 shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center mb-6 shadow-sm">
+                            <!-- 電路板設計 SVG 圖示 -->
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                <rect x="4" y="4" width="16" height="16" rx="2" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 4v4l2 2h4M15 20v-4l-2-2H9M4 12h3m10 0h3" />
+                                <circle cx="15" cy="10" r="1.5" fill="currentColor" />
+                                <circle cx="9" cy="14" r="1.5" fill="currentColor" />
+                            </svg>
+                        </div>
+                        <div class="font-en text-xs font-semibold text-brand-muted tracking-wider mb-1">01 / CIRCUIT DESIGN</div>
+                        <h3 class="text-xl font-bold text-brand-navy mb-3">開發電子電路系統</h3>
+                        <p class="text-sm sm:text-base text-brand-muted leading-relaxed flex-grow">
+                            依據產品規格需求進行客製化類比與數位電路設計、原理圖規劃、關鍵零組件選型，以及多層板 PCB 佈局設計與樣品打樣整合，兼顧訊號完整性與量產可行性。
+                        </p>
+                    </div>
+
+                    <!-- 服務 2：電子產品測試 -->
+                    <div class="bg-white border border-brand-border rounded-2xl p-7 shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center mb-6 shadow-sm">
+                            <!-- 示波器/電性測試 SVG 圖示 -->
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="14" rx="2" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 11h2.5l1.5-4 3 8 1.5-4H18M8 21h8M12 18v3" />
+                            </svg>
+                        </div>
+                        <div class="font-en text-xs font-semibold text-brand-muted tracking-wider mb-1">02 / PRODUCT TESTING</div>
+                        <h3 class="text-xl font-bold text-brand-navy mb-3">電子產品測試</h3>
+                        <p class="text-sm sm:text-base text-brand-muted leading-relaxed flex-grow">
+                            提供硬體原型功能驗證、電氣特性量測、異常問題排查與分析，並可協助設計專用產線測試治具，提升產品出廠前檢測效率與品質穩定度。
+                        </p>
+                    </div>
+
+                    <!-- 服務 3：韌體程式設計 -->
+                    <div class="bg-white border border-brand-border rounded-2xl p-7 shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center mb-6 shadow-sm">
+                            <!-- 程式碼/嵌入式系統 SVG 圖示 -->
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+                            </svg>
+                        </div>
+                        <div class="font-en text-xs font-semibold text-brand-muted tracking-wider mb-1">03 / FIRMWARE DEV</div>
+                        <h3 class="text-xl font-bold text-brand-navy mb-3">韌體程式設計</h3>
+                        <p class="text-sm sm:text-base text-brand-muted leading-relaxed flex-grow">
+                            提供微控制器（MCU）嵌入式 C 語言韌體開發，涵蓋各類感測器驅動、通訊協定整合、電源管理控制與系統邏輯架構設計，確保軟硬體高度協同運作。
+                        </p>
+                    </div>
+
+                    <!-- 服務 4：修改與維護 -->
+                    <div class="bg-white border border-brand-border rounded-2xl p-7 shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300 flex flex-col">
+                        <div class="w-14 h-14 rounded-xl bg-brand-navy text-white flex items-center justify-center mb-6 shadow-sm">
+                            <!-- 系統優化與維護 SVG 圖示 -->
+                            <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+                            </svg>
+                        </div>
+                        <div class="font-en text-xs font-semibold text-brand-muted tracking-wider mb-1">04 / MAINTENANCE</div>
+                        <h3 class="text-xl font-bold text-brand-navy mb-3">修改與維護</h3>
+                        <p class="text-sm sm:text-base text-brand-muted leading-relaxed flex-grow">
+                            針對客戶既有電子產品提供電路優化、替代料件評估導入、韌體功能擴充與問題修復，協助延長產品生命週期並降低後續生產與維護成本。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 作品集 (Portfolio Section) -->
+        <section id="portfolio" class="py-20 sm:py-28 bg-white scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-10">
+                    <div class="inline-flex items-center justify-center space-x-2 text-brand-navy font-en font-semibold text-xs tracking-widest uppercase mb-3">
+                        <span class="w-6 h-0.5 bg-brand-navy"></span>
+                        <span>PORTFOLIO</span>
+                        <span class="w-6 h-0.5 bg-brand-navy"></span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy tracking-tight mb-4">作品集</h2>
+                    <p class="text-base sm:text-lg text-brand-muted">從 3D 模型、PCB Layout 到實體樣品與量產，呈現完整的開發成果</p>
+                </div>
+
+                <!-- 分類按鈕 -->
+                <div class="flex flex-wrap justify-center gap-2.5 mb-10" role="tablist" aria-label="作品分類">
+                    <button type="button" class="portfolio-filter inline-flex items-center px-5 py-2 text-sm font-medium rounded-lg border transition-colors" data-filter="all" aria-selected="true">全部</button>
+                    <button type="button" class="portfolio-filter inline-flex items-center px-5 py-2 text-sm font-medium rounded-lg border transition-colors" data-filter="3d" aria-selected="false">3D</button>
+                    <button type="button" class="portfolio-filter inline-flex items-center px-5 py-2 text-sm font-medium rounded-lg border transition-colors" data-filter="layout" aria-selected="false">Layout</button>
+                    <button type="button" class="portfolio-filter inline-flex items-center px-5 py-2 text-sm font-medium rounded-lg border transition-colors" data-filter="real" aria-selected="false">實體電路</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="portfolio-grid">
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="3d">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/3d-power-1.jpg" data-title="可調式電源模組" aria-label="放大檢視：可調式電源模組">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/3d-power-1-sm.jpg" alt="可調式電源模組" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">3D</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">可調式電源模組</h3>
+                                <p class="text-sm text-brand-muted">3D 模型・含 OLED 電壓電流顯示與散熱設計</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="3d">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/3d-power-2.jpg" data-title="可調式電源模組（俯視）" aria-label="放大檢視：可調式電源模組（俯視）">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/3d-power-2-sm.jpg" alt="可調式電源模組（俯視）" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">3D</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">可調式電源模組（俯視）</h3>
+                                <p class="text-sm text-brand-muted">3D 模型・Type-C 與端子台雙輸入</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="layout">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/layout-power.jpg" data-title="可調式電源模組 Layout" aria-label="放大檢視：可調式電源模組 Layout">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/layout-power-sm.jpg" alt="可調式電源模組 Layout" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">Layout</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">可調式電源模組 Layout</h3>
+                                <p class="text-sm text-brand-muted">雙層板佈線・功率走線與訊號區分離</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="3d">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/3d-limit.jpg" data-title="限流保護電路板" aria-label="放大檢視：限流保護電路板">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/3d-limit-sm.jpg" alt="限流保護電路板" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">3D</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">限流保護電路板</h3>
+                                <p class="text-sm text-brand-muted">3D 模型・含測試點規劃與重置按鍵</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="3d">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/3d-ctrl.jpg" data-title="多通道控制板" aria-label="放大檢視：多通道控制板">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/3d-ctrl-sm.jpg" alt="多通道控制板" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">3D</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">多通道控制板</h3>
+                                <p class="text-sm text-brand-muted">3D 模型・三路輸入／三路輸出</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="layout">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/layout-ctrl.jpg" data-title="多通道控制板 Layout" aria-label="放大檢視：多通道控制板 Layout">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/layout-ctrl-sm.jpg" alt="多通道控制板 Layout" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">Layout</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">多通道控制板 Layout</h3>
+                                <p class="text-sm text-brand-muted">高密度 SMD 佈局・大面積鋪銅</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="real">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/real-pir.jpg" data-title="PIR 人體感應繼電器模組" aria-label="放大檢視：PIR 人體感應繼電器模組">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/real-pir-sm.jpg" alt="PIR 人體感應繼電器模組" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">實體電路</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">PIR 人體感應繼電器模組</h3>
+                                <p class="text-sm text-brand-muted">實體成品・v1.0 樣品</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="real">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/real-power.jpg" data-title="可調式電源模組" aria-label="放大檢視：可調式電源模組">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/real-power-sm.jpg" alt="可調式電源模組" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">實體電路</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">可調式電源模組</h3>
+                                <p class="text-sm text-brand-muted">實體成品・打樣組裝完成</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                    <figure class="portfolio-item group bg-white border border-brand-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-brand-navy/50 transition-all duration-300" data-category="real">
+                        <button type="button" class="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy" data-full="assets/portfolio/real-smt.jpg" data-title="量產 SMT 拼板" aria-label="放大檢視：量產 SMT 拼板">
+                            <div class="aspect-[4/3] bg-brand-bg overflow-hidden">
+                                <img src="assets/portfolio/real-smt-sm.jpg" alt="量產 SMT 拼板" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            </div>
+                            <figcaption class="p-5">
+                                <span class="inline-block font-en text-[11px] font-semibold tracking-wider text-brand-navy bg-brand-bg border border-brand-border rounded-md px-2 py-0.5 mb-2">實體電路</span>
+                                <h3 class="text-base font-bold text-brand-navy mb-1">量產 SMT 拼板</h3>
+                                <p class="text-sm text-brand-muted">實體量產・批量打件生產</p>
+                            </figcaption>
+                        </button>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 專案合作流程 (Workflow Section) -->
+        <section id="workflow" class="py-20 sm:py-28 bg-brand-bg border-t border-brand-border scroll-mt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- 區塊標題 -->
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <div class="inline-flex items-center justify-center space-x-2 text-brand-navy font-en font-semibold text-xs tracking-widest uppercase mb-3">
+                        <span class="w-6 h-0.5 bg-brand-navy"></span>
+                        <span>WORKFLOW</span>
+                        <span class="w-6 h-0.5 bg-brand-navy"></span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold text-brand-navy tracking-tight mb-4">
+                        專案合作流程
+                    </h2>
+                    <p class="text-base sm:text-lg text-brand-muted">
+                        標準化且透明的五階段研發控管機制，確保每個專案里程碑皆如期如質推進
+                    </p>
+                </div>
+
+                <!-- 五步驟時間軸/卡片排列 -->
+                <div class="relative">
+                    <!-- 電腦版水平連接線 -->
+                    <div class="hidden lg:block absolute top-10 left-10 right-10 h-0.5 bg-brand-border" aria-hidden="true"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 lg:gap-5">
+                        <!-- 步驟 01 -->
+                        <div class="relative bg-white border border-brand-border rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-brand-navy text-white font-en font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-sm">
+                                01
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2.5">需求評估與規格確認</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                深入了解產品應用場景、功能目標與開發時程，釐清技術規格與交付標準。
+                            </p>
+                        </div>
+
+                        <!-- 步驟 02 -->
+                        <div class="relative bg-white border border-brand-border rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-brand-navy text-white font-en font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-sm">
+                                02
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2.5">報價與開發排程規劃</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                依據評估結果提供透明的專案報價與各階段里程碑時程表。
+                            </p>
+                        </div>
+
+                        <!-- 步驟 03 -->
+                        <div class="relative bg-white border border-brand-border rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-brand-navy text-white font-en font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-sm">
+                                03
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2.5">電路設計與韌體開發</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                執行原理圖繪製、PCB 佈局、樣品組裝與嵌入式韌體程式撰寫。
+                            </p>
+                        </div>
+
+                        <!-- 步驟 04 -->
+                        <div class="relative bg-white border border-brand-border rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors">
+                            <div class="w-12 h-12 rounded-xl bg-brand-navy text-white font-en font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-sm">
+                                04
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2.5">樣品驗證與功能測試</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                進行完整電性測試與軟硬體整合除錯，確保各項功能符合預期規格。
+                            </p>
+                        </div>
+
+                        <!-- 步驟 05 -->
+                        <div class="relative bg-white border border-brand-border rounded-2xl p-6 shadow-sm hover:border-brand-navy transition-colors md:col-span-2 lg:col-span-1">
+                            <div class="w-12 h-12 rounded-xl bg-brand-navy text-white font-en font-bold text-lg flex items-center justify-center mb-5 relative z-10 shadow-sm">
+                                05
+                            </div>
+                            <h3 class="text-lg font-bold text-brand-navy mb-2.5">專案交付與後續支援</h3>
+                            <p class="text-sm text-brand-muted leading-relaxed">
+                                交付完整設計資料與測試樣品，並提供後續量產導入諮詢與維護支援。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. 聯絡我們與頁尾 (Contact & Footer Section，深海軍藍背景 #1D294D) -->
+    <footer id="contact" class="bg-pcb-dark text-white pt-20 pb-12 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start lg:items-center pb-16 border-b border-white/15">
+                <!-- 左側品牌與說明 -->
+                <div class="lg:col-span-5">
+                    <div class="flex items-center space-x-3.5 mb-6">
+                        <img src="assets/logo-white.png" alt="" aria-hidden="true" width="48" height="48" class="w-12 h-12 shrink-0">
+                        <div>
+                            <div class="text-xl sm:text-2xl font-bold tracking-wider text-white">鑫皇創新科技有限公司</div>
+                            <div class="font-en text-xs text-slate-300 tracking-wider uppercase mt-0.5">
+                                XINHUANG INNOVATION TECHNOLOGY CO., LTD.
+                            </div>
+                        </div>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white mb-4">聯絡我們</h2>
+                    <p class="text-slate-300 text-base leading-relaxed mb-6">
+                        歡迎與我們聯繫討論您的硬體開發或技術支援需求，我們將儘快為您評估與回覆。
+                    </p>
+                    <div class="text-sm text-slate-300 space-y-1">
+                        <p>開發電子電路系統 | 電子產品測試</p>
+                        <p>韌體程式設計 | 修改與維護</p>
+                    </div>
+
+                    <!-- 追蹤我們：社群連結 -->
+                    <div class="mt-8">
+                        <p class="text-sm font-semibold text-white tracking-wider mb-3">追蹤我們</p>
+                        <div class="flex items-center gap-3">
+                            <a href="https://www.facebook.com/p/%E9%91%AB%E7%9A%87%E5%89%B5%E6%96%B0%E7%A7%91%E6%8A%80-61553892304381/" target="_blank" rel="noopener" aria-label="Facebook 粉絲專頁" title="Facebook"
+                               class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1877F2] hover:border-[#1877F2]">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.4V14h2.8v8h3.3z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.instagram.com/xinhuang.inno" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"
+                               class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E4405F] hover:border-[#E4405F]">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                                    <circle cx="12" cy="12" r="4.2"/>
+                                    <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>
+                                </svg>
+                            </a>
+                            <a href="https://line.me/R/ti/p/@rng3400f" target="_blank" rel="noopener" aria-label="LINE 官方帳號" title="LINE"
+                               class="w-12 h-12 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#06C755] hover:border-[#06C755]">
+                                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 3.5c-5 0-9 3.2-9 7.2 0 3.6 3.2 6.6 7.5 7.1.3.1.7.2.8.5.1.2.1.6 0 .9l-.1.8c0 .2-.2.9.8.5s5.4-3.2 7.3-5.4c1.3-1.4 1.7-2.9 1.7-4.4 0-4-4-7.2-9-7.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                                    <text x="12" y="12.9" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="5" font-weight="800" fill="currentColor">LINE</text>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側聯絡資訊卡片 -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white/10 border border-white/15 backdrop-blur-md rounded-2xl p-6 sm:p-8 shadow-xl">
+                        <div class="flex flex-col md:flex-row gap-8 md:items-center">
+                        <div class="grid grid-cols-1 gap-5 flex-grow min-w-0">
+                            <!-- 公司名稱 -->
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-300 font-medium mb-1">公司名稱</div>
+                                    <div class="text-base font-semibold text-white">鑫皇創新科技有限公司</div>
+                                </div>
+                            </div>
+
+                            <!-- 聯絡窗口 -->
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-300 font-medium mb-1">聯絡窗口</div>
+                                    <div class="text-base font-semibold text-white"><span class="font-en">Hank</span></div>
+                                </div>
+                            </div>
+
+                            <!-- 聯絡電話（支援手機點擊直接撥號） -->
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-grow">
+                                    <div class="text-xs text-slate-300 font-medium mb-1">聯絡電話</div>
+                                    <a href="tel:0928706300" class="inline-flex items-center font-en text-base font-semibold text-white hover:text-slate-200 underline decoration-white/30 underline-offset-4 transition-colors">
+                                        0928-706300
+                                    </a>
+                                </div>
+                            </div>
+
+                            <!-- LINE ID（附一鍵複製按鈕） -->
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                                    </svg>
+                                </div>
+                                <div class="flex-grow">
+                                    <div class="text-xs text-slate-300 font-medium mb-1">LINE ID</div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <a href="https://line.me/R/ti/p/@rng3400f" target="_blank" rel="noopener" class="font-en text-base font-semibold text-white hover:text-slate-200 underline decoration-white/30 underline-offset-4 transition-colors">@rng3400f</a>
+                                        <button type="button" onclick="copyText('@rng3400f', 'LINE ID')" class="inline-flex items-center px-2.5 py-1 text-xs font-medium text-brand-navy bg-white hover:bg-slate-100 rounded-md transition-colors cursor-pointer">
+                                            <svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                            </svg>
+                                            複製 ID
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 電子信箱（支援點擊寄信與一鍵複製） -->
+                            <div class="flex items-start space-x-3.5">
+                                <div class="w-10 h-10 rounded-lg bg-white/10 flex items-center justify-center shrink-0 mt-0.5">
+                                    <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                    </svg>
+                                </div>
+                                <div class="flex-grow min-w-0">
+                                    <div class="text-xs text-slate-300 font-medium mb-1">電子信箱</div>
+                                    <div class="flex flex-wrap items-center gap-3">
+                                        <a href="mailto:xinhuang.inno@gmail.com" class="font-en text-base font-semibold text-white hover:text-slate-200 underline decoration-white/30 underline-offset-4 break-all transition-colors">
+                                            xinhuang.inno@gmail.com
+                                        </a>
+                                        <button type="button" onclick="copyText('xinhuang.inno@gmail.com', '電子信箱')" class="inline-flex items-center px-2.5 py-1 text-xs font-medium text-brand-navy bg-white hover:bg-slate-100 rounded-md transition-colors cursor-pointer shrink-0">
+                                            <svg class="w-3.5 h-3.5 mr-1" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+                                            </svg>
+                                            複製信箱
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- LINE 官方帳號 QR Code -->
+                        <div class="shrink-0 mx-auto md:mx-0 w-full max-w-[220px] bg-white rounded-2xl p-4 text-center shadow-lg">
+                            <img src="assets/line-qr.png" alt="LINE 官方帳號 @rng3400f QR Code" width="180" height="180" class="w-full max-w-[180px] mx-auto aspect-square">
+                            <p class="mt-2 mb-1 text-sm font-semibold text-brand-navy">掃描加入 LINE 好友</p>
+                        </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 版權聲明 -->
+            <div class="pt-8 text-center">
+                <p class="font-en text-xs sm:text-sm text-slate-300 tracking-wide">
+                    &copy; 2026 鑫皇創新科技有限公司 XINHUANG INNOVATION TECHNOLOGY CO., LTD. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 作品集放大檢視 -->
+    <div id="lightbox" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 p-4 sm:p-8" role="dialog" aria-modal="true" aria-label="作品放大檢視">
+        <button type="button" id="lb-close" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="關閉">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <button type="button" id="lb-prev" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="上一張">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+        </button>
+        <button type="button" id="lb-next" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center" aria-label="下一張">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+        </button>
+        <figure class="max-w-6xl w-full flex flex-col items-center">
+            <img id="lb-img" src="" alt="" class="max-h-[80vh] max-w-full object-contain rounded-lg shadow-2xl">
+            <figcaption id="lb-caption" class="mt-4 text-white text-base font-medium text-center"></figcaption>
+        </figure>
+    </div>
+
+    <!-- 自訂複製成功提示訊息框 (Toast Notification，不使用 alert) -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-center space-x-2.5 bg-white text-brand-navy border border-brand-border px-4 py-3 rounded-xl shadow-xl">
+            <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="toast-message" class="text-sm font-semibold">已複製到剪貼簿</span>
+        </div>
+    </div>
+
+    <!-- 互動功能腳本：手機選單切換與剪貼簿複製 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 手機版漢堡選單控制
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-menu-open');
+            const iconClose = document.getElementById('icon-menu-close');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            function toggleMobileMenu() {
+                const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+                menuBtn.setAttribute('aria-expanded', String(!isExpanded));
+                mobileMenu.classList.toggle('hidden');
+                iconOpen.classList.toggle('hidden');
+                iconClose.classList.toggle('hidden');
+            }
+
+            if (menuBtn) {
+                menuBtn.addEventListener('click', toggleMobileMenu);
+            }
+
+            // 點擊手機選單項目後自動收合選單
+            mobileLinks.forEach(function (link) {
+                link.addEventListener('click', function () {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 滾動時增加導覽列陰影
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', function () {
+                if (window.scrollY > 10) {
+                    navbar.classList.add('shadow-md');
+                } else {
+                    navbar.classList.remove('shadow-md');
+                }
+            });
+        });
+
+        // 作品集：分類篩選與放大檢視
+        (function () {
+            const filters = document.querySelectorAll('.portfolio-filter');
+            const items = Array.from(document.querySelectorAll('.portfolio-item'));
+            const on = ['bg-brand-navy', 'text-white', 'border-brand-navy'];
+            const off = ['bg-white', 'text-brand-text', 'border-brand-border', 'hover:border-brand-navy'];
+            function setFilter(f) {
+                filters.forEach(function (b) {
+                    const active = b.dataset.filter === f;
+                    b.setAttribute('aria-selected', String(active));
+                    on.forEach(function (c) { b.classList.toggle(c, active); });
+                    off.forEach(function (c) { b.classList.toggle(c, !active); });
+                });
+                items.forEach(function (it) {
+                    it.classList.toggle('hidden', !(f === 'all' || it.dataset.category === f));
+                });
+            }
+            filters.forEach(function (b) { b.addEventListener('click', function () { setFilter(b.dataset.filter); }); });
+            setFilter('all');
+
+            const lb = document.getElementById('lightbox');
+            const img = document.getElementById('lb-img');
+            const cap = document.getElementById('lb-caption');
+            let list = [], idx = 0;
+            function show(i) {
+                idx = (i + list.length) % list.length;
+                const b = list[idx];
+                img.src = b.dataset.full; img.alt = b.dataset.title; cap.textContent = b.dataset.title;
+            }
+            function open(btn) {
+                list = items.filter(function (it) { return !it.classList.contains('hidden'); })
+                            .map(function (it) { return it.querySelector('button'); });
+                lb.classList.remove('hidden'); lb.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+                show(list.indexOf(btn));
+            }
+            function close() {
+                lb.classList.add('hidden'); lb.classList.remove('flex');
+                document.body.style.overflow = '';
+            }
+            items.forEach(function (it) {
+                const b = it.querySelector('button');
+                b.addEventListener('click', function () { open(b); });
+            });
+            document.getElementById('lb-close').addEventListener('click', close);
+            document.getElementById('lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
+            document.getElementById('lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+            lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+            document.addEventListener('keydown', function (e) {
+                if (lb.classList.contains('hidden')) return;
+                if (e.key === 'Escape') close();
+                if (e.key === 'ArrowLeft') show(idx - 1);
+                if (e.key === 'ArrowRight') show(idx + 1);
+            });
+        })();
+
+        // 剪貼簿複製函式 (相容 iFrame 與各類瀏覽器環境)
+        let toastTimeout = null;
+        function copyText(text, label) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                tempInput.setSelectionRange(0, 99999);
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('已複製' + label + '：' + text);
+            } catch (err) {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        showToast('已複製' + label + '：' + text);
+                    });
+                }
+            }
+        }
+
+        // 顯示右下角提示訊息
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            if (!toast || !toastMsg) return;
+
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            if (toastTimeout) {
+                clearTimeout(toastTimeout);
+            }
+            toastTimeout = setTimeout(function () {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
