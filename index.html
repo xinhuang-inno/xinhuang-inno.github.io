@@ -130,6 +130,68 @@
 @keyframes xh-ping{0%{box-shadow:0 0 0 0 rgba(79,227,176,.6)}80%,100%{box-shadow:0 0 0 9px rgba(79,227,176,0)}}
 @media(prefers-reduced-motion:reduce){.xh-hero *{animation:none!important}.xh-in{opacity:1;transform:none}}
 </style>
+    <style id="xh-feat-style">
+/* ===== 作品集：精選作品卡（深色科技風，呼應首頁） ===== */
+.xh-feat{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;color:#fff;
+  background:radial-gradient(110% 120% at 20% 30%,#1D294D 0%,#0E1733 50%,#070C1C 100%);
+  border:1px solid rgba(127,227,255,.16);box-shadow:0 24px 60px -24px rgba(7,12,28,.55);
+  display:grid;grid-template-columns:1fr;gap:0}
+.xh-feat::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(70% 80% at 30% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(70% 80% at 30% 40%,#000 20%,transparent 75%)}
+@media(min-width:1024px){.xh-feat{grid-template-columns:1.35fr 1fr}}
+.xh-feat-media{padding:1.25rem 1.25rem 0}
+@media(min-width:1024px){.xh-feat-media{padding:1.75rem 0 1.75rem 1.75rem;display:flex;flex-direction:column;justify-content:center}}
+.xh-feat-tabs{display:inline-flex;align-self:flex-start;gap:.25rem;padding:.25rem;margin-bottom:.85rem;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)}
+.xh-feat-tab{background:transparent;border:0;cursor:pointer;padding:.45rem .95rem;border-radius:9px;font-size:.85rem;font-weight:600;color:#9AA6C8;transition:all .2s}
+.xh-feat-tab:hover{color:#fff}
+.xh-feat-tab.is-on{color:#071025;background:linear-gradient(90deg,#7FE3FF,#8FA8FF)}
+.xh-feat-frame{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#050914;
+  border:1px solid rgba(127,227,255,.22);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 18px 40px -18px rgba(64,140,255,.45)}
+.xh-feat-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}
+.xh-feat-video.is-on{opacity:1}
+.xh-feat-play{cursor:pointer;position:absolute;right:.75rem;bottom:.75rem;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#fff;background:rgba(7,12,28,.6);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px);transition:background .2s}
+.xh-feat-play:hover{background:rgba(127,227,255,.25)}
+.xh-feat-play svg{width:16px;height:16px}
+.xh-feat-play .i-play,.xh-feat.is-paused .xh-feat-play .i-pause{display:none}
+.xh-feat.is-paused .xh-feat-play .i-play{display:block}
+.xh-feat-copy{padding:1.75rem 1.5rem 2rem}
+@media(min-width:1024px){.xh-feat-copy{padding:2.5rem 2.5rem 2.5rem 2.25rem;display:flex;flex-direction:column;justify-content:center}}
+.xh-feat-eyebrow{display:inline-flex;align-self:flex-start;align-items:center;gap:.55rem;padding:.35rem .8rem;border-radius:999px;
+  border:1px solid rgba(127,227,255,.28);background:rgba(127,227,255,.06);font-size:12px;font-weight:600;letter-spacing:.08em;color:#9FE8FF}
+.xh-feat-eyebrow .dot{width:7px;height:7px;border-radius:50%;background:#4FE3B0;box-shadow:0 0 8px #4FE3B0}
+.xh-feat-title{margin:1rem 0 .85rem;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.25;font-weight:700;letter-spacing:.02em}
+.xh-feat-title span{background:linear-gradient(90deg,#7FE3FF 0%,#8FA8FF 60%,#C6B5FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.xh-feat-lead{color:#B7C2DE;font-size:.98rem;line-height:1.85;margin-bottom:1.4rem}
+.xh-feat-list{list-style:none;margin:0 0 1.5rem;padding:0;display:grid;gap:.9rem}
+.xh-feat-list li{display:flex;gap:.85rem;align-items:flex-start}
+.xh-feat-list .n{flex-shrink:0;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font:600 12px Inter,monospace;color:#7FE3FF;background:rgba(127,227,255,.08);border:1px solid rgba(127,227,255,.22)}
+.xh-feat-list b{display:block;font-weight:600;color:#fff;font-size:.98rem}
+.xh-feat-list small{display:block;margin-top:.15rem;color:#8E9AC0;font-size:.85rem;line-height:1.6}
+.xh-feat-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.xh-feat-tags span{padding:.3rem .7rem;border-radius:8px;font-size:12px;font-weight:500;color:#C9D3EE;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+/* --- 白色背板版：與上方作品卡一致 --- */
+.xh-feat.xh-light{color:#22262E;background:#fff;border:1px solid #D8DCE6;border-radius:16px;
+  box-shadow:0 1px 2px rgba(16,24,40,.06);transition:box-shadow .3s,border-color .3s}
+.xh-feat.xh-light:hover{border-color:rgba(29,41,77,.5);box-shadow:0 4px 12px -2px rgba(16,24,40,.12)}
+.xh-feat.xh-light::before{display:none}
+.xh-light .xh-feat-tabs{background:#F4F5F7;border-color:#D8DCE6}
+.xh-light .xh-feat-tab{color:#525B70}
+.xh-light .xh-feat-tab:hover{color:#1D294D}
+.xh-light .xh-feat-tab.is-on{color:#fff;background:#1D294D}
+.xh-light .xh-feat-frame{border-color:#D8DCE6;box-shadow:none;border-radius:12px}
+.xh-light .xh-feat-eyebrow{color:#1D294D;background:#F4F5F7;border-color:#D8DCE6}
+.xh-light .xh-feat-eyebrow .dot{box-shadow:none}
+.xh-light .xh-feat-title{color:#1D294D}
+.xh-light .xh-feat-title span{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#2A3B6E}
+.xh-light .xh-feat-lead{color:#525B70}
+.xh-light .xh-feat-list .n{color:#fff;background:#1D294D;border-color:#1D294D}
+.xh-light .xh-feat-list b{color:#1D294D}
+.xh-light .xh-feat-list small{color:#525B70}
+.xh-light .xh-feat-tags span{color:#1D294D;background:#F4F5F7;border-color:#D8DCE6;font-weight:600}
+</style>
 </head>
 <body class="bg-white text-brand-text antialiased selection:bg-brand-navy selection:text-white">
 
@@ -540,6 +602,41 @@
                         </button>
                     </figure>
                 </div>
+
+                <!-- 精選作品：無人機陀螺儀 3D 姿態顯示 -->
+                <article class="xh-feat xh-light mt-16" aria-labelledby="feat-drone-title">
+                    <div class="xh-feat-media">
+                        <div class="xh-feat-tabs" role="tablist" aria-label="影片切換">
+                            <button type="button" class="xh-feat-tab is-on" role="tab" aria-selected="true" data-video="0">3D 顯示畫面</button>
+                            <button type="button" class="xh-feat-tab" role="tab" aria-selected="false" data-video="1">實機測試</button>
+                        </div>
+                        <div class="xh-feat-frame">
+                            <video class="xh-feat-video is-on" muted loop playsinline preload="metadata" poster="assets/portfolio/drone-ui.jpg" aria-label="3D 姿態顯示畫面">
+                                <source src="assets/portfolio/drone-ui.mp4" type="video/mp4">
+                            </video>
+                            <video class="xh-feat-video" muted loop playsinline preload="none" poster="assets/portfolio/drone-test.jpg" aria-label="實機測試：轉動感測器，畫面中的無人機同步轉動">
+                                <source src="assets/portfolio/drone-test.mp4" type="video/mp4">
+                            </video>
+                            <button type="button" class="xh-feat-play" aria-label="暫停影片" title="暫停／播放">
+                                <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                                <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="xh-feat-copy">
+                        <div class="xh-feat-eyebrow"><span class="dot"></span>精選作品・自有開發</div>
+                        <h3 id="feat-drone-title" class="xh-feat-title">無人機陀螺儀<br><span>3D 姿態顯示</span></h3>
+                        <p class="xh-feat-lead">轉動感測模組，畫面中的無人機即時跟著轉動。從感測電路、韌體到姿態顯示整合，完整呈現感測資料從硬體到畫面的流程。</p>
+                        <ul class="xh-feat-list">
+                            <li><span class="n">01</span><div><b>6 軸姿態感測</b><small>陀螺儀＋加速度計，取得轉動與傾斜資料</small></div></li>
+                            <li><span class="n">02</span><div><b>即時角度運算</b><small>自製韌體運算 Roll／Pitch／Yaw 三軸角度</small></div></li>
+                            <li><span class="n">03</span><div><b>3D 同步顯示</b><small>角度、加速度與曲線即時更新，方便驗證與除錯</small></div></li>
+                        </ul>
+                        <div class="xh-feat-tags">
+                            <span>MCU 韌體</span><span>感測器整合</span><span>姿態運算</span><span>即時資料傳輸</span>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -913,6 +1010,38 @@
                 if (e.key === 'ArrowLeft') show(idx - 1);
                 if (e.key === 'ArrowRight') show(idx + 1);
             });
+        })();
+
+        // 精選作品：影片切換、捲到畫面內才播放、暫停／播放
+        (function () {
+            const feat = document.querySelector('.xh-feat');
+            if (!feat) return;
+            const videos = Array.from(feat.querySelectorAll('.xh-feat-video'));
+            const tabs = Array.from(feat.querySelectorAll('.xh-feat-tab'));
+            const playBtn = feat.querySelector('.xh-feat-play');
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let cur = 0, inView = false, userPaused = reduce;
+            function sync() {
+                videos.forEach(function (v, i) {
+                    if (i === cur && inView && !userPaused) {
+                        const p = v.play(); if (p && p.catch) p.catch(function () {});
+                    } else { v.pause(); }
+                });
+                feat.classList.toggle('is-paused', userPaused);
+                playBtn.setAttribute('aria-label', userPaused ? '播放影片' : '暫停影片');
+            }
+            tabs.forEach(function (t) {
+                t.addEventListener('click', function () {
+                    cur = Number(t.dataset.video);
+                    tabs.forEach(function (x, i) { x.classList.toggle('is-on', i === cur); x.setAttribute('aria-selected', String(i === cur)); });
+                    videos.forEach(function (v, i) { v.classList.toggle('is-on', i === cur); if (i === cur) v.currentTime = 0; });
+                    sync();
+                });
+            });
+            playBtn.addEventListener('click', function () { userPaused = !userPaused; sync(); });
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(feat);
+            } else { inView = true; sync(); }
         })();
 
         // 剪貼簿複製函式 (相容 iFrame 與各類瀏覽器環境)
