@@ -21,3 +21,9 @@
 - assets/og-image.png：分享到 LINE、Facebook 時的預覽圖
 - favicon.ico、favicon-32.png、apple-touch-icon.png：瀏覽器分頁與手機桌面圖示
 - .nojekyll：讓 GitHub Pages 直接發佈檔案，請一併上傳
+
+## 2026-12-21 專屬設計版
+- index.html 首頁、faq.html 常見問題、services/ 四個服務頁、works/ 三個案例頁
+- assets/home.css 全站樣式、assets/home.js 全站互動（不再使用 Tailwind）
+- 新增作品：在 index.html 的作品集區塊複製一段 <figure>，換圖片、名稱、說明。自有作品放在 class="own"，其他作品放在 id="oth"（超過 8 件會自動收合）
+- 改了 home.css 或 home.js 之後，把各頁網址後面的 ?v= 換成新的數字，瀏覽器才會讀到新版
