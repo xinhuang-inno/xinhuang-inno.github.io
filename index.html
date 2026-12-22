@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/home.css?v=20261222a">
+    <link rel="stylesheet" href="assets/home.css?v=20261222f">
 </head>
 <body>
 <header class="nav" id="nav"><div class="w"><a class="logo" href="#top"><img src="assets/logo.png" alt="" width="34" height="34"><span>鑫皇創新科技有限公司<small>XINHUANG INNOVATION TECHNOLOGY CO., LTD.</small></span></a>
@@ -78,14 +78,11 @@
 <div class="dr"><div class="scr cut" id="drone"><video class="on" muted loop playsinline preload="none" poster="assets/portfolio/drone-ui.jpg" aria-label="3D 姿態顯示畫面"><source src="assets/portfolio/drone-ui.mp4" type="video/mp4"></video><video class="" muted loop playsinline preload="none" poster="assets/portfolio/drone-test.jpg" aria-label="實機測試：轉動感測器，畫面中的無人機同步轉動"><source src="assets/portfolio/drone-test.mp4" type="video/mp4"></video></div>
 <div><h3>無人機陀螺儀 3D 姿態顯示</h3><p>轉動感測模組，畫面中的無人機即時跟著轉。從感測電路、韌體到姿態顯示整合，完整呈現感測資料從硬體到畫面的流程。</p>
 <div class="tabs"><button class="cut" aria-pressed="true">3D 顯示畫面</button><button class="cut" aria-pressed="false">實機測試</button></div><a class="tl" href="works/drone-attitude.html">看完整案例</a></div></div>
-<!-- 自有作品：新增一件＝複製一段 figure，放最前面。單數件時最後一件會自動變成橫幅 -->
-<div class="own">
+<!-- 作品：新增一件＝複製一段 figure，新的放最前面。一排 4 件，超過 12 件會自動收合 -->
+<div class="gal fold" id="oth" data-max="12">
 <figure><div class="m cut"><video class="auto" muted loop playsinline preload="none" poster="assets/portfolio/usb-clock.jpg" aria-label="USB 隨身時鐘實拍影片"><source src="assets/portfolio/usb-clock.mp4" type="video/mp4"></video></div><figcaption><h3>USB 隨身時鐘</h3><p>插上電腦就自動校時，用翻頁動畫顯示時間。供電和校時同一條線完成，不用手動設定。</p><a class="tl" href="works/usb-clock.html">看完整案例</a></figcaption></figure>
-<figure><div class="m cut"><button class="zoom" type="button" data-full="assets/portfolio/real-power.jpg" aria-label="放大檢視：鋰電池模擬器實體成品"><img src="assets/portfolio/real-power.jpg" alt="鋰電池模擬器實體成品" loading="lazy"></button></div><figcaption><h3>鋰電池模擬器</h3><p>用電路模擬鋰電池的充電和放電。開發充電產品時，不用每次等真電池充滿、放完。</p><a class="tl" href="works/battery-simulator.html">看完整案例</a></figcaption></figure>
-</div>
-<h3 class="more-t">更多作品與客戶委託案</h3>
-<!-- 其他作品：新增一件＝複製一段 figure。超過 8 件會自動收合，出現「再看」按鈕 -->
-<div class="oth" id="oth">
+<figure><div class="m cut"><button class="zoom" type="button" data-full="assets/portfolio/real-power.jpg" data-set="assets/portfolio/real-power.jpg|assets/portfolio/3d-power-1.jpg|assets/portfolio/3d-power-2.jpg|assets/portfolio/layout-power-brand.jpg" data-alts="鋰電池模擬器實體成品|鋰電池模擬器 3D 模型|鋰電池模擬器 3D 模型俯視|鋰電池模擬器 PCB Layout" aria-label="放大檢視：鋰電池模擬器實體成品，共 4 張"><img src="assets/portfolio/real-power-sm.jpg" alt="鋰電池模擬器實體成品" loading="lazy"><span class="cnt">4 張照片</span></button></div><figcaption><h3>鋰電池模擬器</h3><p>用電路模擬鋰電池的充電和放電。開發充電產品時，不用每次等真電池充滿、放完。</p><a class="tl" href="works/battery-simulator.html">看完整案例</a></figcaption></figure>
+<figure><div class="m cut"><button class="zoom" type="button" data-full="assets/portfolio/fixture-1.jpg" data-set="assets/portfolio/fixture-1.jpg|assets/portfolio/fixture-2.jpg|assets/portfolio/fixture-3.jpg|assets/portfolio/fixture-4.jpg|assets/portfolio/fixture-5.jpg|assets/portfolio/fixture-6.jpg" data-alts="專用治具成品（裝上壓克力保護蓋）|專用治具成品側面|專用治具成品正面|專用治具電路板|專用治具電路板另一角度|專用治具電路板正面" aria-label="放大檢視：專用治具成品（裝上壓克力保護蓋），共 6 張"><img src="assets/portfolio/fixture-1-sm.jpg" alt="專用治具成品（裝上壓克力保護蓋）" loading="lazy"><span class="cnt">6 張照片</span></button></div><figcaption><h3>專用治具</h3><p>市面上找不到合用的工具，我們自己設計了這套專用治具，從電路、PCB Layout 到組裝都自行完成。</p></figcaption></figure>
 <figure><div class="m cut"><video class="auto" muted loop playsinline preload="none" poster="assets/portfolio/limit-spin.jpg" aria-label="限流保護電路板實拍影片"><source src="assets/portfolio/limit-spin.mp4" type="video/mp4"></video></div><figcaption><h3>限流保護電路板</h3><p>由我們設計並完成打樣組裝，經同意展示。</p></figcaption></figure>
 <figure><div class="m cut"><button class="zoom" type="button" data-full="assets/portfolio/real-pir.jpg" aria-label="放大檢視：PIR 人體感應繼電器模組"><img src="assets/portfolio/real-pir-sm.jpg" alt="PIR 人體感應繼電器模組" loading="lazy"></button></div><figcaption><h3>PIR 人體感應繼電器模組</h3><p>有人經過就自動接通，控制燈具或設備。</p></figcaption></figure>
 <figure><div class="m cut"><button class="zoom" type="button" data-full="assets/portfolio/real-ctrl.jpg" aria-label="放大檢視：多通道控制板實體"><img src="assets/portfolio/real-ctrl-sm.jpg" alt="多通道控制板實體" loading="lazy"></button></div><figcaption><h3>多通道控制板</h3><p>客戶委託設計，從設計一路做到量產。經客戶同意展示。</p></figcaption></figure>
@@ -129,6 +126,6 @@
                                     </svg></span><dt>電子信箱</dt><dd><a href="mailto:xinhuang.inno@gmail.com">xinhuang.inno@gmail.com</a><button class="cp" type="button" data-copy="xinhuang.inno@gmail.com">複製信箱</button></dd></div></dl><div class="qr cut"><img src="assets/line-qr.png" alt="LINE 官方帳號 @rng3400f QR Code" width="180" height="180">掃描加入 LINE 好友</div></div></div>
 <p class="cr">© 2026 鑫皇創新科技有限公司 XINHUANG INNOVATION TECHNOLOGY CO., LTD. All Rights Reserved.</p></div></footer>
 <a class="fab cut" href="https://line.me/R/ti/p/@rng3400f" target="_blank" rel="noopener">LINE 洽詢</a>
-<script src="assets/home.js?v=20261222a"></script>
+<script src="assets/home.js?v=20261222f"></script>
 </body>
 </html>
